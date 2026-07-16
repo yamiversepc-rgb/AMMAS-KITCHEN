@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Progress Tracker | Amma's Kitchen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#fff5f8;
+
+color:#222;
+
+}
+
+header{
+
+position:sticky;
+
+top:0;
+
+background:white;
+
+padding:18px;
+
+text-align:center;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+z-index:999;
+
+}
+
+header h1{
+
+color:#ff4f8b;
+
+font-size:26px;
+
+}
+
+header p{
+
+margin-top:6px;
+
+color:#666;
+
+}
+
+.container{
+
+max-width:430px;
+
+margin:auto;
+
+padding:20px;
+
+padding-bottom:110px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:22px;
+
+padding:20px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.card h2{
+
+color:#ff4f8b;
+
+margin-bottom:15px;
+
+}
+
+.card p{
+
+line-height:1.7;
+
+color:#555;
+
+}
+
+.inputBox{
+
+margin-top:15px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+}
+
+.inputBox label{
+
+font-weight:600;
+
+color:#555;
+
+}
+
+.inputBox input{
+
+padding:12px;
+
+border:2px solid #ffd6e6;
+
+border-radius:12px;
+
+font-size:15px;
+
+outline:none;
+
+}
+
+.inputBox input:focus{
+
+border-color:#ff4f8b;
+
+}
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4f8b;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#222;
+
+}
+
+.result{
+
+margin-top:18px;
+
+padding:15px;
+
+border-radius:15px;
+
+background:#fff8fb;
+
+font-weight:600;
+
+text-align:center;
+
+}
+
+.progress{
+
+width:100%;
+
+height:20px;
+
+background:#ffe2ed;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin-top:12px;
+
+}
+
+.progressBar{
+
+height:100%;
+
+width:0%;
+
+background:#ff4f8b;
+
+transition:.5s;
+
+}
+
+.checklist{
+
+list-style:none;
+
+margin-top:15px;
+
+}
+
+.checklist li{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:#fff8fb;
+
+padding:12px;
+
+margin-bottom:10px;
+
+border-radius:12px;
+
+box-shadow:0 4px 10px rgba(0,0,0,.05);
+
+}
+
+input[type="checkbox"]{
+
+width:20px;
+
+height:20px;
+
+accent-color:#ff4f8b;
+
+}
+
+.homeBtn{
+
+display:block;
+
+text-align:center;
+
+text-decoration:none;
+
+background:#ff4f8b;
+
+color:white;
+
+padding:15px;
+
+border-radius:40px;
+
+font-weight:600;
+
+margin-top:25px;
+
+}
+
+.bottomNav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+background:white;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:12px;
+
+box-shadow:0 -5px 15px rgba(0,0,0,.08);
+
+}
+
+.bottomNav a{
+
+text-decoration:none;
+
+color:#555;
+
+font-size:13px;
+
+text-align:center;
+
+}
+
+.bottomNav span{
+
+display:block;
+
+font-size:22px;
+
+margin-bottom:4px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>⚖️ Progress Tracker</h1>
+
+<p>Track Every Small Success ❤️</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>🌸 Welcome</h2>
+
+<p>
+
+This tracker helps you monitor your weight-loss journey, water intake, healthy habits, body measurements and daily goals.
+
+Every small step counts. Stay consistent and trust the process.
+
+</p>
+
+</div>
+
+<!-- Weight Tracker -->
+
+<div class="card">
+
+<h2>⚖️ Weight Tracker</h2>
+
+<div class="inputBox">
+
+<label>Current Weight (kg)</label>
+
+<input type="number" id="weight" placeholder="Example: 59">
+
+</div>
+
+<div class="inputBox">
+
+<label>Target Weight (kg)</label>
+
+<input type="number" id="goal" value="55">
+
+</div>
+
+<button onclick="calculateProgress()">
+
+Calculate Progress
+
+</button>
+
+<div class="result" id="result">
+
+Your progress will appear here.
+
+</div>
+
+<div class="progress">
+
+<div class="progressBar" id="bar"></div>
+
+</div>
+
+</div>
+
+<!-- Daily Checklist -->
+
+<div class="card">
+
+<h2>✅ Daily Healthy Checklist</h2>
+
+<ul class="checklist">
+
+<li>
+
+Drink Morning Weight Loss Powder
+
+<input type="checkbox">
+
+</li>
+
+<li>
+
+Healthy Breakfast
+
+<input type="checkbox">
+
+</li>
+
+<li>
+
+Healthy Lunch
+
+<input type="checkbox">
+
+</li>
+
+<li>
+
+Drink Enough Water
+
+<input type="checkbox">
+
+</li>
+
+<li>
+
+Drink Evening Weight Loss Powder
+
+<input type="checkbox">
+
+</li>
+
+<li>
+
+Healthy Dinner
+
+<input type="checkbox">
+
+</li>
+
+<li>
+
+Sleep Before 11 PM
+
+<input type="checkbox">
+
+</li>
+
+</ul>
+
+</div>
+<!-- Water Intake Tracker -->
+
+<div class="card">
+
+<h2>💧 Daily Water Intake</h2>
+
+<p>Aim for <b>2.5–3 Litres</b> of water every day.</p>
+
+<div class="progress">
+
+<div class="progressBar" id="waterBar" style="width:0%;"></div>
+
+</div>
+
+<div class="result" id="waterResult">
+
+0 / 8 Glasses
+
+</div>
+
+<button onclick="addWater()">
+
++ Drink One Glass
+
+</button>
+
+<button onclick="resetWater()">
+
+Reset Water
+
+</button>
+
+</div>
+
+<!-- BMI Calculator -->
+
+<div class="card">
+
+<h2>❤️ BMI Calculator</h2>
+
+<p>Your height is <b>157 cm</b>.</p>
+
+<button onclick="calculateBMI()">
+
+Calculate BMI
+
+</button>
+
+<div class="result" id="bmiResult">
+
+BMI will appear here.
+
+</div>
+
+</div>
+
+<!-- Body Measurements -->
+
+<div class="card">
+
+<h2>📏 Monthly Body Measurements</h2>
+
+<div class="inputBox">
+
+<label>Waist (cm)</label>
+
+<input type="number" id="waist" placeholder="Enter Waist">
+
+</div>
+
+<div class="inputBox">
+
+<label>Hip (cm)</label>
+
+<input type="number" id="hip" placeholder="Enter Hip">
+
+</div>
+
+<div class="inputBox">
+
+<label>Chest (cm)</label>
+
+<input type="number" id="chest" placeholder="Enter Chest">
+
+</div>
+
+<div class="inputBox">
+
+<label>Thigh (cm)</label>
+
+<input type="number" id="thigh" placeholder="Enter Thigh">
+
+</div>
+
+<button onclick="saveMeasurements()">
+
+Save Measurements
+
+</button>
+
+<div class="result" id="measureResult">
+
+No measurements saved.
+
+</div>
+
+</div>
+
+<!-- Period Tracker -->
+
+<div class="card">
+
+<h2>🌸 Period Tracker</h2>
+
+<div class="inputBox">
+
+<label>Last Period Date</label>
+
+<input type="date" id="periodDate">
+
+</div>
+
+<button onclick="savePeriod()">
+
+Save Period Date
+
+</button>
+
+<div class="result" id="periodResult">
+
+No date saved.
+
+</div>
+
+</div>
+
+<!-- Daily Calories -->
+
+<div class="card">
+
+<h2>🔥 Daily Calorie Goal</h2>
+
+<p>Target: <b>950–1000 kcal/day</b></p>
+
+<div class="progress">
+
+<div class="progressBar" style="width:100%;"></div>
+
+</div>
+
+<div class="result">
+
+Stay within your calorie goal while eating balanced meals.
+
+</div>
+
+</div>
+
+<!-- Weight History -->
+
+<div class="card">
+
+<h2>📈 Weight History</h2>
+
+<div class="inputBox">
+
+<label>Today's Weight (kg)</label>
+
+<input type="number" id="todayWeight" placeholder="Example: 58.5">
+
+</div>
+
+<button onclick="saveWeightHistory()">
+
+Save Today's Weight
+
+</button>
+
+<div class="result" id="historyResult">
+
+No weight history yet.
+
+</div>
+
+</div>
+<a href="index.html" class="homeBtn">
+
+🏠 Back to Home
+
+</a>
+
+</div>
+
+<div class="bottomNav">
+
+<a href="index.html">
+
+<span>🏠</span>
+
+Home
+
+</a>
+
+<a href="shopping.html">
+
+<span>🛒</span>
+
+Shop
+
+</a>
+
+<a href="tracker.html">
+
+<span>⚖️</span>
+
+Tracker
+
+</a>
+
+<a href="favorites.html">
+
+<span>❤️</span>
+
+Favorites
+
+</a>
+
+</div>
+
+<script>
+
+/* ===============================
+   Weight Progress Calculator
+================================ */
+
+function calculateProgress(){
+
+let current=parseFloat(document.getElementById("weight").value);
+
+let goal=parseFloat(document.getElementById("goal").value);
+
+if(isNaN(current)||isNaN(goal)){
+
+document.getElementById("result").innerHTML="Please enter valid values.";
+
+return;
+
+}
+
+let startWeight=59;
+
+let totalLoss=startWeight-goal;
+
+let currentLoss=startWeight-current;
+
+let percent=(currentLoss/totalLoss)*100;
+
+if(percent<0) percent=0;
+
+if(percent>100) percent=100;
+
+document.getElementById("bar").style.width=percent+"%";
+
+document.getElementById("result").innerHTML=
+
+"Current Weight : "+current+" kg<br>Goal Weight : "+goal+" kg<br>Progress : "+percent.toFixed(1)+"%";
+
+localStorage.setItem("currentWeight",current);
+
+}
+
+/* ===============================
+   Water Tracker
+================================ */
+
+let water=parseInt(localStorage.getItem("water"))||0;
+
+updateWater();
+
+function addWater(){
+
+if(water<8){
+
+water++;
+
+localStorage.setItem("water",water);
+
+updateWater();
+
+}
+
+}
+
+function resetWater(){
+
+water=0;
+
+localStorage.setItem("water",0);
+
+updateWater();
+
+}
+
+function updateWater(){
+
+document.getElementById("waterBar").style.width=(water/8*100)+"%";
+
+document.getElementById("waterResult").innerHTML=
+
+water+" / 8 Glasses";
+
+}
+
+/* ===============================
+   BMI Calculator
+================================ */
+
+function calculateBMI(){
+
+let weight=parseFloat(document.getElementById("weight").value);
+
+if(isNaN(weight)){
+
+document.getElementById("bmiResult").innerHTML="Enter your weight first.";
+
+return;
+
+}
+
+let height=1.57;
+
+let bmi=weight/(height*height);
+
+let status="";
+
+if(bmi<18.5){
+
+status="Underweight";
+
+}
+
+else if(bmi<25){
+
+status="Healthy";
+
+}
+
+else if(bmi<30){
+
+status="Overweight";
+
+}
+
+else{
+
+status="Obese";
+
+}
+
+document.getElementById("bmiResult").innerHTML=
+
+"BMI : "+bmi.toFixed(1)+" ("+status+")";
+
+}
+
+/* ===============================
+   Save Measurements
+================================ */
+
+function saveMeasurements(){
+
+let waist=document.getElementById("waist").value;
+
+let hip=document.getElementById("hip").value;
+
+let chest=document.getElementById("chest").value;
+
+let thigh=document.getElementById("thigh").value;
+
+localStorage.setItem("waist",waist);
+
+localStorage.setItem("hip",hip);
+
+localStorage.setItem("chest",chest);
+
+localStorage.setItem("thigh",thigh);
+
+document.getElementById("measureResult").innerHTML=
+
+"Measurements Saved Successfully ❤️";
+
+}
+
+/* ===============================
+   Save Period Date
+================================ */
+
+function savePeriod(){
+
+let date=document.getElementById("periodDate").value;
+
+localStorage.setItem("periodDate",date);
+
+document.getElementById("periodResult").innerHTML=
+
+"Last Period Saved : "+date;
+
+}
+
+/* ===============================
+   Weight History
+================================ */
+
+function saveWeightHistory(){
+
+let today=document.getElementById("todayWeight").value;
+
+if(today=="") return;
+
+localStorage.setItem("todayWeight",today);
+
+document.getElementById("historyResult").innerHTML=
+
+"Latest Saved Weight : "+today+" kg";
+
+}
+
+/* ===============================
+   Daily Checklist
+================================ */
+
+const checks=document.querySelectorAll('.checklist input');
+
+checks.forEach((box,index)=>{
+
+box.checked=localStorage.getItem("check"+index)==="true";
+
+box.addEventListener("change",function(){
+
+localStorage.setItem("check"+index,this.checked);
+
+});
+
+});
+
+/* ===============================
+   Restore Saved Data
+================================ */
+
+window.onload=function(){
+
+if(localStorage.getItem("currentWeight")){
+
+document.getElementById("weight").value=
+
+localStorage.getItem("currentWeight");
+
+}
+
+if(localStorage.getItem("todayWeight")){
+
+document.getElementById("historyResult").innerHTML=
+
+"Latest Saved Weight : "+
+
+localStorage.getItem("todayWeight")+" kg";
+
+}
+
+if(localStorage.getItem("periodDate")){
+
+document.getElementById("periodResult").innerHTML=
+
+"Last Period Saved : "+
+
+localStorage.getItem("periodDate");
+
+}
+
+if(localStorage.getItem("waist")){
+
+document.getElementById("measureResult").innerHTML=
+
+"Previous measurements loaded successfully ❤️";
+
+}
+
+updateWater();
+
+};
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopping List | Amma's Kitchen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#fff5f8;
+
+color:#222;
+
+}
+
+header{
+
+position:sticky;
+
+top:0;
+
+background:white;
+
+padding:18px;
+
+text-align:center;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+z-index:999;
+
+}
+
+header h1{
+
+color:#ff4f8b;
+
+font-size:26px;
+
+}
+
+header p{
+
+margin-top:5px;
+
+color:#666;
+
+}
+
+.container{
+
+max-width:430px;
+
+margin:auto;
+
+padding:20px 20px 100px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:22px;
+
+padding:20px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.card h2{
+
+color:#ff4f8b;
+
+margin-bottom:15px;
+
+}
+
+.category{
+
+margin-top:20px;
+
+}
+
+.category h3{
+
+color:#ff4f8b;
+
+margin-bottom:10px;
+
+font-size:18px;
+
+}
+
+.category ul{
+
+list-style:none;
+
+}
+
+.category li{
+
+background:#fff8fb;
+
+padding:12px;
+
+border-radius:12px;
+
+margin-bottom:10px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:0 4px 10px rgba(0,0,0,.05);
+
+}
+
+input[type="checkbox"]{
+
+width:18px;
+
+height:18px;
+
+accent-color:#ff4f8b;
+
+}
+
+.note{
+
+background:#ffe8f1;
+
+padding:15px;
+
+border-radius:15px;
+
+margin-top:20px;
+
+line-height:1.7;
+
+}
+
+.homeBtn{
+
+display:block;
+
+text-align:center;
+
+text-decoration:none;
+
+background:#ff4f8b;
+
+color:white;
+
+padding:15px;
+
+border-radius:40px;
+
+font-weight:600;
+
+margin-top:25px;
+
+}
+
+.bottomNav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+background:white;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:12px;
+
+box-shadow:0 -5px 15px rgba(0,0,0,.08);
+
+}
+
+.bottomNav a{
+
+text-decoration:none;
+
+color:#555;
+
+font-size:13px;
+
+text-align:center;
+
+}
+
+.bottomNav span{
+
+display:block;
+
+font-size:22px;
+
+margin-bottom:4px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🛒 Shopping List</h1>
+
+<p>Everything Amma Needs ❤️</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Weekly Grocery Shopping</h2>
+
+<p>
+
+Buy these ingredients once every week for preparing all breakfast, lunch and dinner recipes.
+
+Simply tick each item after purchasing it.
+
+</p>
+
+</div>
+
+<!-- Vegetables -->
+
+<div class="card">
+
+<div class="category">
+
+<h3>🥬 Vegetables</h3>
+
+<ul>
+
+<li><span>Onion - 1 kg</span><input type="checkbox"></li>
+
+<li><span>Tomato - 1 kg</span><input type="checkbox"></li>
+
+<li><span>Capsicum - 500 g</span><input type="checkbox"></li>
+
+<li><span>Carrot - 500 g</span><input type="checkbox"></li>
+
+<li><span>Cucumber - 500 g</span><input type="checkbox"></li>
+
+<li><span>Mushroom - 500 g</span><input type="checkbox"></li>
+
+<li><span>Lettuce - 1 Pack</span><input type="checkbox"></li>
+
+<li><span>Spring Onion - 1 Bunch</span><input type="checkbox"></li>
+
+<li><span>Garlic - 250 g</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Fruits -->
+
+<div class="card">
+
+<div class="category">
+
+<h3>🍎 Fruits</h3>
+
+<ul>
+
+<li><span>Apple - 6</span><input type="checkbox"></li>
+
+<li><span>Kiwi - 4</span><input type="checkbox"></li>
+
+<li><span>Watermelon - 1 Small</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+<!-- Dairy -->
+
+<div class="card">
+
+<div class="category">
+
+<h3>🥛 Dairy</h3>
+
+<ul>
+
+<li><span>Low Fat Milk - 2 Litres</span><input type="checkbox"></li>
+
+<li><span>Paneer - 1 kg</span><input type="checkbox"></li>
+
+<li><span>Low Fat Curd - 1 kg</span><input type="checkbox"></li>
+
+<li><span>Mozzarella Cheese - 200 g</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Grains -->
+
+<div class="card">
+
+<div class="category">
+
+<h3>🌾 Grains & Cereals</h3>
+
+<ul>
+
+<li><span>Whole Wheat Chapati Flour - 2 kg</span><input type="checkbox"></li>
+
+<li><span>Whole Wheat Pasta - 1 kg</span><input type="checkbox"></li>
+
+<li><span>Whole Wheat Burger Buns - 4</span><input type="checkbox"></li>
+
+<li><span>Chocolate Muesli - 1 Pack</span><input type="checkbox"></li>
+
+<li><span>Whole Wheat Noodles - 2 Packs</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Pantry -->
+
+<div class="card">
+
+<div class="category">
+
+<h3>🥫 Pantry Items</h3>
+
+<ul>
+
+<li><span>Sweet Corn - 500 g</span><input type="checkbox"></li>
+
+<li><span>Olive Oil - 500 ml</span><input type="checkbox"></li>
+
+<li><span>Pizza Sauce - 1 Bottle</span><input type="checkbox"></li>
+
+<li><span>Lemon - 6</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Herbs & Spices -->
+
+<div class="card">
+
+<div class="category">
+
+<h3>🧂 Herbs & Spices</h3>
+
+<ul>
+
+<li><span>Black Pepper Powder</span><input type="checkbox"></li>
+
+<li><span>Salt</span><input type="checkbox"></li>
+
+<li><span>Oregano</span><input type="checkbox"></li>
+
+<li><span>Chilli Flakes</span><input type="checkbox"></li>
+
+<li><span>Mixed Italian Herbs</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Weekly Essentials -->
+
+<div class="card">
+
+<h2>📦 Weekly Essentials</h2>
+
+<div class="category">
+
+<ul>
+
+<li><span>Lakshmi Krishna Weight Loss Powder</span><input type="checkbox"></li>
+
+<li><span>Drinking Water</span><input type="checkbox"></li>
+
+<li><span>Lunch Boxes</span><input type="checkbox"></li>
+
+<li><span>Water Bottle</span><input type="checkbox"></li>
+
+<li><span>Butter Paper / Foil</span><input type="checkbox"></li>
+
+<li><span>Food Storage Containers</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Shopping Tips -->
+
+<div class="card">
+
+<h2>💡 Shopping Tips</h2>
+
+<div class="note">
+
+✔️ Buy vegetables every week for freshness.<br><br>
+
+✔️ Paneer, milk and curd should always be refrigerated.<br><br>
+
+✔️ Store muesli, pasta and spices in airtight containers.<br><br>
+
+✔️ Wash vegetables only before cooking to improve shelf life.<br><br>
+
+✔️ Prepare garlic yogurt dressing fresh every 2 days for the best taste.
+
+</div>
+
+</div>
+<!-- Refrigerator Storage Guide -->
+
+<div class="card">
+
+<h2>🧊 Refrigerator Storage Guide</h2>
+
+<div class="note">
+
+🥛 Low Fat Milk — 3 to 5 Days<br><br>
+
+🧀 Paneer — 3 Days (Keep in water and change water daily)<br><br>
+
+🥣 Garlic Yogurt Dressing — 2 Days<br><br>
+
+🍄 Mushrooms — 2 to 3 Days<br><br>
+
+🥬 Lettuce — 4 to 5 Days<br><br>
+
+🥕 Cut Vegetables — 2 Days (Airtight Container)<br><br>
+
+🍉 Cut Watermelon — 24 Hours<br><br>
+
+🍝 Cooked Pasta — 24 Hours
+
+</div>
+
+</div>
+
+<!-- Monthly Shopping -->
+
+<div class="card">
+
+<h2>📅 Monthly Shopping List</h2>
+
+<div class="category">
+
+<ul>
+
+<li><span>Whole Wheat Pasta - 4 kg</span><input type="checkbox"></li>
+
+<li><span>Chocolate Muesli - 4 Packs</span><input type="checkbox"></li>
+
+<li><span>Whole Wheat Flour - 8 kg</span><input type="checkbox"></li>
+
+<li><span>Olive Oil - 2 Litres</span><input type="checkbox"></li>
+
+<li><span>Mixed Herbs - 1 Bottle</span><input type="checkbox"></li>
+
+<li><span>Black Pepper Powder - 1 Bottle</span><input type="checkbox"></li>
+
+<li><span>Oregano - 1 Bottle</span><input type="checkbox"></li>
+
+<li><span>Chilli Flakes - 1 Bottle</span><input type="checkbox"></li>
+
+<li><span>Food Storage Boxes</span><input type="checkbox"></li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Budget -->
+
+<div class="card">
+
+<h2>💰 Estimated Weekly Budget</h2>
+
+<div class="note">
+
+🥦 Vegetables : ₹500–700<br><br>
+
+🍎 Fruits : ₹300–500<br><br>
+
+🥛 Dairy : ₹500–700<br><br>
+
+🌾 Grains & Pasta : ₹300–500<br><br>
+
+🧂 Spices & Pantry : ₹200–400<br><br>
+
+<b>Total Estimated Weekly Cost:</b><br>
+
+₹1,800 – ₹2,800
+
+</div>
+
+</div>
+
+<!-- Home Button -->
+
+<a href="index.html" class="homeBtn">
+
+🏠 Back to Home
+
+</a>
+
+</div>
+
+<!-- Bottom Navigation -->
+
+<div class="bottomNav">
+
+<a href="index.html">
+<span>🏠</span>
+Home
+</a>
+
+<a href="shopping.html">
+<span>🛒</span>
+Shop
+</a>
+
+<a href="tracker.html">
+<span>⚖️</span>
+Tracker
+</a>
+
+<a href="favorites.html">
+<span>❤️</span>
+Favorites
+</a>
+
+</div>
+
+<script>
+
+/* Save checkbox state */
+
+const checkboxes=document.querySelectorAll('input[type="checkbox"]');
+
+checkboxes.forEach((checkbox,index)=>{
+
+checkbox.checked=localStorage.getItem("shop_"+index)==="true";
+
+checkbox.addEventListener("change",function(){
+
+localStorage.setItem("shop_"+index,this.checked);
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

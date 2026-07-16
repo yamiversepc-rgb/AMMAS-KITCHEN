@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tuesday | Amma's Kitchen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#fff5f8;
+
+color:#222;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-track{
+background:#ffe8f1;
+}
+
+::-webkit-scrollbar-thumb{
+background:#ff6fa5;
+border-radius:20px;
+}
+
+/* Header */
+
+header{
+
+position:sticky;
+
+top:0;
+
+background:white;
+
+padding:18px;
+
+text-align:center;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+z-index:999;
+
+}
+
+header h1{
+
+color:#ff4f8b;
+
+font-size:26px;
+
+font-weight:700;
+
+}
+
+header p{
+
+color:#666;
+
+margin-top:6px;
+
+font-size:14px;
+
+}
+
+/* Container */
+
+.container{
+
+max-width:430px;
+
+margin:auto;
+
+padding:20px;
+
+padding-bottom:100px;
+
+}
+
+/* Welcome */
+
+.welcome{
+
+background:white;
+
+padding:22px;
+
+border-radius:25px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+margin-bottom:22px;
+
+}
+
+.welcome h2{
+
+color:#ff4f8b;
+
+margin-bottom:10px;
+
+font-size:24px;
+
+}
+
+.welcome p{
+
+color:#555;
+
+line-height:1.8;
+
+}
+
+/* Week Card */
+
+.weekCard{
+
+background:white;
+
+border-radius:22px;
+
+margin-bottom:18px;
+
+overflow:hidden;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.weekHeader{
+
+background:#ff4f8b;
+
+color:white;
+
+padding:18px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+font-size:20px;
+
+font-weight:600;
+
+cursor:pointer;
+
+}
+
+.weekContent{
+
+display:none;
+
+padding:18px;
+
+background:white;
+
+}
+
+/* Meal Card */
+
+.meal{
+
+background:#fff8fb;
+
+padding:18px;
+
+border-radius:18px;
+
+margin-bottom:18px;
+
+}
+
+.meal h3{
+
+color:#ff4f8b;
+
+margin-bottom:12px;
+
+}
+
+/* Nutrition Grid */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(5,1fr);
+
+gap:8px;
+
+margin:15px 0;
+
+}
+
+.nutrition{
+
+background:white;
+
+border-radius:12px;
+
+padding:10px;
+
+text-align:center;
+
+box-shadow:0 5px 10px rgba(0,0,0,.05);
+
+}
+
+.nutrition h4{
+
+font-size:12px;
+
+color:#ff4f8b;
+
+margin-bottom:5px;
+
+}
+
+.nutrition p{
+
+font-size:13px;
+
+}
+
+/* Sections */
+
+.section{
+
+margin-top:16px;
+
+}
+
+.section h4{
+
+color:#ff4f8b;
+
+margin-bottom:8px;
+
+}
+
+.section ul{
+
+padding-left:18px;
+
+line-height:1.8;
+
+}
+
+.section ol{
+
+padding-left:20px;
+
+line-height:1.9;
+
+}
+
+/* Home Button */
+
+.homeBtn{
+
+display:block;
+
+margin-top:25px;
+
+text-align:center;
+
+text-decoration:none;
+
+background:#ff4f8b;
+
+color:white;
+
+padding:15px;
+
+border-radius:40px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.homeBtn:hover{
+
+background:black;
+
+}
+
+/* Bottom Navigation */
+
+.bottomNav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+background:white;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:12px;
+
+box-shadow:0 -5px 15px rgba(0,0,0,.08);
+
+}
+
+.bottomNav a{
+
+text-decoration:none;
+
+color:#555;
+
+font-size:13px;
+
+text-align:center;
+
+}
+
+.bottomNav span{
+
+display:block;
+
+font-size:22px;
+
+margin-bottom:4px;
+
+}
+
+/* Responsive */
+
+@media(max-width:480px){
+
+.grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(min-width:768px){
+
+.container{
+
+max-width:760px;
+
+}
+
+.grid{
+
+grid-template-columns:repeat(5,1fr);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌸 Tuesday Meal Planner</h1>
+
+<p>Amma's Kitchen ❤️</p>
+
+</header>
+
+<div class="container">
+
+<div class="welcome">
+
+<h2>Happy Tuesday, Amma ❤️</h2>
+
+<p>
+
+Welcome! This page contains all four Tuesday meal plans.
+
+Since Tuesday is an <strong>egg-free day</strong>, all breakfast recipes are planned accordingly.
+
+Simply open the week you are following and prepare today's meals with love. ❤️
+
+</p>
+
+</div>
+<!-- ====================== WEEK 1 ====================== -->
+
+<div class="weekCard">
+
+<div class="weekHeader" onclick="toggleWeek('week1')">
+
+🌸 Week 1
+
+<span>+</span>
+
+</div>
+
+<div class="weekContent" id="week1">
+
+<!-- MORNING ROUTINE -->
+
+<div class="meal">
+
+<h3>🌅 Morning Routine</h3>
+
+<div class="section">
+
+<ul>
+
+<li>⏰ Wake Up - 5:40 AM</li>
+
+<li>🪥 Brush Teeth</li>
+
+<li>☕ Lakshmi Krishna Weight Loss & Strengthening Powder + 250 ml Warm Water</li>
+
+<li>🎒 Get Ready for College</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- BREAKFAST -->
+
+<div class="meal">
+
+<h3>🥣 Breakfast (Egg-Free)</h3>
+
+<h4>Chocolate Muesli Bowl + Apple</h4>
+
+<div class="grid">
+
+<div class="nutrition">
+<h4>Calories</h4>
+<p>230 kcal</p>
+</div>
+
+<div class="nutrition">
+<h4>Protein</h4>
+<p>8 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Carbs</h4>
+<p>36 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fat</h4>
+<p>5 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fiber</h4>
+<p>5 g</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Chocolate Muesli – 30 g (¼ Cup)</li>
+
+<li>Low Fat Milk – 100 ml (½ Cup)</li>
+
+<li>Apple – 1 Small</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Pour chilled milk into a bowl.</li>
+
+<li>Add chocolate muesli.</li>
+
+<li>Slice the apple.</li>
+
+<li>Serve immediately.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌙 Night Preparation</h4>
+
+<ul>
+
+<li>Measure the muesli.</li>
+
+<li>Keep milk refrigerated.</li>
+
+<li>Wash the apple.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>❄ Storage</h4>
+
+<ul>
+
+<li>Do not mix overnight.</li>
+
+<li>Store muesli separately.</li>
+
+<li>Milk should remain refrigerated.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>Quick breakfast.</li>
+
+<li>Provides steady morning energy.</li>
+
+<li>Egg-free as planned.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- LUNCH -->
+
+<div class="meal">
+
+<h3>🍱 Lunch (12:00 PM)</h3>
+
+<h4>Paneer Sandwich</h4>
+
+<div class="grid">
+
+<div class="nutrition">
+<h4>Calories</h4>
+<p>350 kcal</p>
+</div>
+
+<div class="nutrition">
+<h4>Protein</h4>
+<p>20 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Carbs</h4>
+<p>32 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fat</h4>
+<p>14 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fiber</h4>
+<p>5 g</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Bread – 2 Slices</li>
+
+<li>Paneer – 75 g</li>
+
+<li>Onion – 20 g</li>
+
+<li>Capsicum – 20 g</li>
+
+<li>Black Pepper</li>
+
+<li>Oregano</li>
+
+<li>Chilli Flakes</li>
+
+<li>1 tsp Garlic Yogurt Spread</li>
+
+<li>½ tsp Butter</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Crumble paneer.</li>
+
+<li>Mix vegetables.</li>
+
+<li>Add seasonings.</li>
+
+<li>Spread yogurt dressing.</li>
+
+<li>Add filling.</li>
+
+<li>Toast both sides.</li>
+
+<li>Cool and pack.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌙 Night Preparation</h4>
+
+<ul>
+
+<li>Prepare paneer filling.</li>
+
+<li>Keep refrigerated.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>❄ Storage</h4>
+
+<ul>
+
+<li>Paneer filling: 24 Hours.</li>
+
+<li>Sandwich: Best eaten fresh.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>High Protein.</li>
+
+<li>High Fiber.</li>
+
+<li>Very filling.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- BEFORE DINNER -->
+
+<div class="meal">
+
+<h3>☕ Before Dinner</h3>
+
+<ul>
+
+<li>Drink Lakshmi Krishna Powder with 250 ml Warm Water.</li>
+
+</ul>
+
+</div>
+
+<!-- DINNER -->
+
+<div class="meal">
+
+<h3>🍕 Dinner</h3>
+
+<h4>Healthy Tawa Paneer Pizza</h4>
+
+<p><strong>➡️ Complete Dinner Recipe continues in Part 3.</strong></p>
+
+</div>
+
+</div>
+
+</div>
+<!-- ====================== CONTINUE WEEK 1 - TUESDAY DINNER ====================== -->
+
+<div class="grid">
+
+<div class="nutrition">
+<h4>Calories</h4>
+<p>390 kcal</p>
+</div>
+
+<div class="nutrition">
+<h4>Protein</h4>
+<p>22 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Carbs</h4>
+<p>35 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fat</h4>
+<p>16 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fiber</h4>
+<p>6 g</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Chapati - 1</li>
+
+<li>Paneer - 60 g</li>
+
+<li>Mozzarella Cheese - 15 g</li>
+
+<li>Homemade Pizza Sauce - 2 tbsp</li>
+
+<li>Capsicum - 20 g</li>
+
+<li>Onion - 20 g</li>
+
+<li>Mushroom - 40 g</li>
+
+<li>Oregano</li>
+
+<li>Chilli Flakes</li>
+
+<li>Black Pepper</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>🍅 Homemade Pizza Sauce</h4>
+
+<ul>
+
+<li>2 Tomatoes</li>
+
+<li>3 Garlic Cloves</li>
+
+<li>½ Onion</li>
+
+<li>Salt</li>
+
+<li>Pepper</li>
+
+<li>Oregano</li>
+
+<li>Chilli Flakes</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Cook tomatoes, onion and garlic.</li>
+
+<li>Blend into a smooth sauce.</li>
+
+<li>Spread sauce on chapati.</li>
+
+<li>Add vegetables.</li>
+
+<li>Add paneer cubes.</li>
+
+<li>Sprinkle cheese.</li>
+
+<li>Cover the tawa.</li>
+
+<li>Cook for 6–8 minutes.</li>
+
+<li>Serve hot.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌙 Night Preparation</h4>
+
+<ul>
+
+<li>Prepare pizza sauce.</li>
+
+<li>Cut vegetables.</li>
+
+<li>Cube paneer.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>❄ Storage</h4>
+
+<ul>
+
+<li>Pizza Sauce: Refrigerate for 4 days.</li>
+
+<li>Pizza: Best eaten fresh.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>High Protein</li>
+
+<li>Healthier than Restaurant Pizza</li>
+
+<li>Balanced Dinner</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================== WEEK 2 ====================== -->
+
+<div class="weekCard">
+
+<div class="weekHeader" onclick="toggleWeek('week2')">
+
+🌸 Week 2
+
+<span>+</span>
+
+</div>
+
+<div class="weekContent" id="week2">
+
+<!-- Morning -->
+
+<div class="meal">
+
+<h3>🌅 Morning Routine</h3>
+
+<ul>
+
+<li>Wake Up - 5:40 AM</li>
+
+<li>Brush Teeth</li>
+
+<li>Lakshmi Krishna Powder + 250 ml Warm Water</li>
+
+<li>Get Ready for College</li>
+
+</ul>
+
+</div>
+
+<!-- Breakfast -->
+
+<div class="meal">
+
+<h3>🥣 Breakfast (Egg-Free)</h3>
+
+<h4>Chocolate Muesli + Kiwi</h4>
+
+<div class="grid">
+
+<div class="nutrition"><h4>Calories</h4><p>225 kcal</p></div>
+
+<div class="nutrition"><h4>Protein</h4><p>8 g</p></div>
+
+<div class="nutrition"><h4>Carbs</h4><p>35 g</p></div>
+
+<div class="nutrition"><h4>Fat</h4><p>5 g</p></div>
+
+<div class="nutrition"><h4>Fiber</h4><p>5 g</p></div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Chocolate Muesli - 30 g</li>
+
+<li>Low Fat Milk - 100 ml</li>
+
+<li>1 Kiwi</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Pour milk.</li>
+
+<li>Add muesli.</li>
+
+<li>Peel and slice kiwi.</li>
+
+<li>Serve together.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>Egg-Free</li>
+
+<li>Rich in Vitamin C</li>
+
+<li>Quick Breakfast</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Lunch -->
+
+<div class="meal">
+
+<h3>🍱 Lunch</h3>
+
+<h4>Mushroom Wrap</h4>
+
+<p><strong>➡️ Week 2 Tuesday Lunch continues in Part 4.</strong></p>
+
+</div>
+
+</div>
+
+</div>
+<!-- ====================== WEEK 2 - LUNCH ====================== -->
+
+<div class="grid">
+
+<div class="nutrition">
+<h4>Calories</h4>
+<p>355 kcal</p>
+</div>
+
+<div class="nutrition">
+<h4>Protein</h4>
+<p>19 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Carbs</h4>
+<p>34 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fat</h4>
+<p>14 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fiber</h4>
+<p>6 g</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Chapati - 1</li>
+
+<li>Mushroom - 100 g</li>
+
+<li>Capsicum - 20 g</li>
+
+<li>Carrot - 20 g</li>
+
+<li>Onion - 20 g</li>
+
+<li>Garlic Yogurt Dressing - 2 tbsp</li>
+
+<li>½ tsp Oil</li>
+
+<li>Salt</li>
+
+<li>Pepper</li>
+
+<li>Oregano</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Heat oil.</li>
+
+<li>Sauté onion and capsicum.</li>
+
+<li>Add mushrooms.</li>
+
+<li>Season well.</li>
+
+<li>Cook for 4 minutes.</li>
+
+<li>Spread dressing on chapati.</li>
+
+<li>Add mushroom filling.</li>
+
+<li>Roll tightly.</li>
+
+<li>Pack.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌙 Night Preparation</h4>
+
+<ul>
+
+<li>Wash mushrooms.</li>
+
+<li>Cut vegetables.</li>
+
+<li>Prepare yogurt dressing.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>❄ Storage</h4>
+
+<ul>
+
+<li>Mushroom Filling: 24 Hours.</li>
+
+<li>Wrap: Best eaten fresh.</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>Low Oil</li>
+
+<li>High Fiber</li>
+
+<li>Keeps You Full</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Before Dinner -->
+
+<div class="meal">
+
+<h3>☕ Before Dinner</h3>
+
+<ul>
+
+<li>Drink Lakshmi Krishna Powder + 250 ml Warm Water.</li>
+
+</ul>
+
+</div>
+
+<!-- Dinner -->
+
+<div class="meal">
+
+<h3>🍜 Dinner</h3>
+
+<h4>Healthy Ramen Bowl</h4>
+
+<div class="grid">
+
+<div class="nutrition"><h4>Calories</h4><p>400 kcal</p></div>
+
+<div class="nutrition"><h4>Protein</h4><p>23 g</p></div>
+
+<div class="nutrition"><h4>Carbs</h4><p>40 g</p></div>
+
+<div class="nutrition"><h4>Fat</h4><p>14 g</p></div>
+
+<div class="nutrition"><h4>Fiber</h4><p>6 g</p></div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Instant Noodles - 1 Cake</li>
+
+<li>Mushroom - 80 g</li>
+
+<li>Paneer - 50 g</li>
+
+<li>Carrot - 20 g</li>
+
+<li>Spring Onion</li>
+
+<li>Garlic</li>
+
+<li>Pepper</li>
+
+<li>Low Sodium Seasoning</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Boil noodles.</li>
+
+<li>Cook mushrooms and paneer.</li>
+
+<li>Add vegetables.</li>
+
+<li>Add noodles.</li>
+
+<li>Mix seasoning.</li>
+
+<li>Serve hot.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>High Protein</li>
+
+<li>Vegetable Rich</li>
+
+<li>Healthier Homemade Version</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================== WEEK 3 ====================== -->
+
+<div class="weekCard">
+
+<div class="weekHeader" onclick="toggleWeek('week3')">
+
+🌸 Week 3
+
+<span>+</span>
+
+</div>
+
+<div class="weekContent" id="week3">
+
+<div class="meal">
+
+<h3>🌅 Morning Routine</h3>
+
+<ul>
+
+<li>Wake Up - 5:40 AM</li>
+
+<li>Brush Teeth</li>
+
+<li>Lakshmi Krishna Powder + Warm Water</li>
+
+</ul>
+
+</div>
+
+<div class="meal">
+
+<h3>🥣 Breakfast</h3>
+
+<h4>Chocolate Muesli Bowl + Watermelon</h4>
+
+<p><strong>➡️ Week 3 Tuesday continues in Part 5.</strong></p>
+
+</div>
+
+</div>
+
+</div>
+<!-- ====================== WEEK 3 ====================== -->
+
+<div class="grid">
+
+<div class="nutrition">
+<h4>Calories</h4>
+<p>225 kcal</p>
+</div>
+
+<div class="nutrition">
+<h4>Protein</h4>
+<p>8 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Carbs</h4>
+<p>36 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fat</h4>
+<p>5 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fiber</h4>
+<p>5 g</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Chocolate Muesli - 30 g</li>
+
+<li>Low Fat Milk - 100 ml</li>
+
+<li>Watermelon - 150 g</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Pour milk into a bowl.</li>
+
+<li>Add chocolate muesli.</li>
+
+<li>Cut watermelon into cubes.</li>
+
+<li>Serve fresh.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>Refreshing Breakfast</li>
+
+<li>Hydrating</li>
+
+<li>Egg-Free</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="meal">
+
+<h3>🍱 Lunch</h3>
+
+<h4>Paneer Burrito Wrap</h4>
+
+<div class="grid">
+
+<div class="nutrition"><h4>Calories</h4><p>365 kcal</p></div>
+
+<div class="nutrition"><h4>Protein</h4><p>22 g</p></div>
+
+<div class="nutrition"><h4>Carbs</h4><p>35 g</p></div>
+
+<div class="nutrition"><h4>Fat</h4><p>15 g</p></div>
+
+<div class="nutrition"><h4>Fiber</h4><p>6 g</p></div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Chapati</li>
+
+<li>Paneer - 70 g</li>
+
+<li>Capsicum</li>
+
+<li>Onion</li>
+
+<li>Corn - 20 g</li>
+
+<li>Garlic Yogurt Dressing</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Sauté vegetables.</li>
+
+<li>Add paneer.</li>
+
+<li>Season well.</li>
+
+<li>Fill chapati.</li>
+
+<li>Roll tightly.</li>
+
+</ol>
+
+</div>
+
+</div>
+
+<div class="meal">
+
+<h3>☕ Before Dinner</h3>
+
+<ul>
+
+<li>Lakshmi Krishna Powder + Warm Water</li>
+
+</ul>
+
+</div>
+
+<div class="meal">
+
+<h3>🍔 Dinner</h3>
+
+<h4>Healthy Paneer Burger</h4>
+
+<div class="grid">
+
+<div class="nutrition"><h4>Calories</h4><p>395 kcal</p></div>
+
+<div class="nutrition"><h4>Protein</h4><p>23 g</p></div>
+
+<div class="nutrition"><h4>Carbs</h4><p>36 g</p></div>
+
+<div class="nutrition"><h4>Fat</h4><p>17 g</p></div>
+
+<div class="nutrition"><h4>Fiber</h4><p>6 g</p></div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Burger Bun</li>
+
+<li>Paneer Patty - 70 g</li>
+
+<li>Lettuce</li>
+
+<li>Onion</li>
+
+<li>Cucumber</li>
+
+<li>Homemade Garlic Yogurt Sauce</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Toast bun.</li>
+
+<li>Cook paneer patty.</li>
+
+<li>Add vegetables.</li>
+
+<li>Spread yogurt sauce.</li>
+
+<li>Assemble burger.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>High Protein</li>
+
+<li>Healthy Homemade Burger</li>
+
+<li>Balanced Meal</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================== WEEK 4 ====================== -->
+
+<div class="weekCard">
+
+<div class="weekHeader" onclick="toggleWeek('week4')">
+
+🌸 Week 4
+
+<span>+</span>
+
+</div>
+
+<div class="weekContent" id="week4">
+
+<div class="meal">
+
+<h3>🌅 Morning Routine</h3>
+
+<ul>
+
+<li>Wake Up - 5:40 AM</li>
+
+<li>Brush Teeth</li>
+
+<li>Lakshmi Krishna Powder + Warm Water</li>
+
+</ul>
+
+</div>
+
+<div class="meal">
+
+<h3>🥣 Breakfast</h3>
+
+<h4>Chocolate Muesli Bowl + Apple</h4>
+
+<p><strong>➡️ Week 4 Tuesday continues in Part 6.</strong></p>
+
+</div>
+
+</div>
+
+</div>
+<!-- ====================== WEEK 4 ====================== -->
+
+<div class="grid">
+
+<div class="nutrition">
+<h4>Calories</h4>
+<p>230 kcal</p>
+</div>
+
+<div class="nutrition">
+<h4>Protein</h4>
+<p>8 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Carbs</h4>
+<p>36 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fat</h4>
+<p>5 g</p>
+</div>
+
+<div class="nutrition">
+<h4>Fiber</h4>
+<p>5 g</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Chocolate Muesli - 30 g</li>
+
+<li>Low Fat Milk - 100 ml</li>
+
+<li>Apple - 1 Small</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Pour milk into a bowl.</li>
+
+<li>Add chocolate muesli.</li>
+
+<li>Slice the apple.</li>
+
+<li>Serve fresh.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>Egg-Free Breakfast</li>
+
+<li>Quick Morning Meal</li>
+
+<li>Rich in Fiber</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Lunch -->
+
+<div class="meal">
+
+<h3>🍱 Lunch</h3>
+
+<h4>Rainbow Veg Wrap</h4>
+
+<div class="grid">
+
+<div class="nutrition"><h4>Calories</h4><p>360 kcal</p></div>
+
+<div class="nutrition"><h4>Protein</h4><p>21 g</p></div>
+
+<div class="nutrition"><h4>Carbs</h4><p>34 g</p></div>
+
+<div class="nutrition"><h4>Fat</h4><p>15 g</p></div>
+
+<div class="nutrition"><h4>Fiber</h4><p>7 g</p></div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Chapati</li>
+
+<li>Paneer - 70 g</li>
+
+<li>Carrot</li>
+
+<li>Cucumber</li>
+
+<li>Capsicum</li>
+
+<li>Lettuce</li>
+
+<li>Garlic Yogurt Dressing</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Cook paneer.</li>
+
+<li>Cut vegetables.</li>
+
+<li>Spread dressing.</li>
+
+<li>Add vegetables.</li>
+
+<li>Roll tightly.</li>
+
+<li>Pack.</li>
+
+</ol>
+
+</div>
+
+</div>
+
+<!-- Before Dinner -->
+
+<div class="meal">
+
+<h3>☕ Before Dinner</h3>
+
+<ul>
+
+<li>Drink Lakshmi Krishna Powder + 250 ml Warm Water.</li>
+
+</ul>
+
+</div>
+
+<!-- Dinner -->
+
+<div class="meal">
+
+<h3>🍝 Dinner</h3>
+
+<h4>Creamy Mushroom Pasta</h4>
+
+<div class="grid">
+
+<div class="nutrition"><h4>Calories</h4><p>420 kcal</p></div>
+
+<div class="nutrition"><h4>Protein</h4><p>24 g</p></div>
+
+<div class="nutrition"><h4>Carbs</h4><p>40 g</p></div>
+
+<div class="nutrition"><h4>Fat</h4><p>16 g</p></div>
+
+<div class="nutrition"><h4>Fiber</h4><p>7 g</p></div>
+
+</div>
+
+<div class="section">
+
+<h4>🛒 Ingredients</h4>
+
+<ul>
+
+<li>Whole Wheat Pasta - 60 g</li>
+
+<li>Mushroom - 100 g</li>
+
+<li>Paneer - 40 g</li>
+
+<li>Low Fat Milk - 100 ml</li>
+
+<li>Garlic</li>
+
+<li>Onion</li>
+
+<li>Oregano</li>
+
+<li>Pepper</li>
+
+<li>Salt</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h4>👩‍🍳 Preparation</h4>
+
+<ol>
+
+<li>Cook pasta.</li>
+
+<li>Sauté garlic and onion.</li>
+
+<li>Add mushrooms.</li>
+
+<li>Add paneer.</li>
+
+<li>Pour milk.</li>
+
+<li>Add seasonings.</li>
+
+<li>Mix pasta.</li>
+
+<li>Serve hot.</li>
+
+</ol>
+
+</div>
+
+<div class="section">
+
+<h4>🌸 PCOS Benefits</h4>
+
+<ul>
+
+<li>High Protein</li>
+
+<li>Balanced Dinner</li>
+
+<li>Keeps You Full</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<a href="index.html" class="homeBtn">
+
+🏠 Back to Home
+
+</a>
+
+</div>
+
+<div class="bottomNav">
+
+<a href="index.html">
+
+<span>🏠</span>
+
+Home
+
+</a>
+
+<a href="monday.html">
+
+<span>🌸</span>
+
+Monday
+
+</a>
+
+<a href="tuesday.html">
+
+<span>🌼</span>
+
+Tuesday
+
+</a>
+
+<a href="shopping.html">
+
+<span>🛒</span>
+
+Shop
+
+</a>
+
+<a href="tracker.html">
+
+<span>⚖️</span>
+
+Track
+
+</a>
+
+</div>
+
+<script>
+
+function toggleWeek(id){
+
+const section=document.getElementById(id);
+
+const all=document.getElementsByClassName("weekContent");
+
+for(let i=0;i<all.length;i++){
+
+if(all[i].id!==id){
+
+all[i].style.display="none";
+
+}
+
+}
+
+if(section.style.display==="block"){
+
+section.style.display="none";
+
+}
+
+else{
+
+section.style.display="block";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

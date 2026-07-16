@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Favorites | Amma's Kitchen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#fff5f8;
+
+color:#222;
+
+}
+
+header{
+
+position:sticky;
+
+top:0;
+
+background:white;
+
+padding:18px;
+
+text-align:center;
+
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+z-index:999;
+
+}
+
+header h1{
+
+color:#ff4f8b;
+
+font-size:26px;
+
+}
+
+header p{
+
+margin-top:6px;
+
+color:#666;
+
+}
+
+.container{
+
+max-width:430px;
+
+margin:auto;
+
+padding:20px;
+
+padding-bottom:110px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:22px;
+
+padding:20px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.card h2{
+
+color:#ff4f8b;
+
+margin-bottom:12px;
+
+}
+
+.card p{
+
+color:#555;
+
+line-height:1.7;
+
+}
+
+.favorite{
+
+background:#fff8fb;
+
+border-radius:18px;
+
+padding:18px;
+
+margin-top:15px;
+
+box-shadow:0 5px 12px rgba(0,0,0,.05);
+
+}
+
+.favorite h3{
+
+color:#ff4f8b;
+
+margin-bottom:8px;
+
+}
+
+.favorite button{
+
+width:100%;
+
+padding:12px;
+
+margin-top:12px;
+
+border:none;
+
+border-radius:30px;
+
+background:#ff4f8b;
+
+color:white;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.favorite button:hover{
+
+background:#222;
+
+}
+
+.saved{
+
+margin-top:20px;
+
+padding:15px;
+
+background:#ffe8f1;
+
+border-radius:15px;
+
+font-weight:600;
+
+line-height:1.8;
+
+}
+
+.homeBtn{
+
+display:block;
+
+text-align:center;
+
+text-decoration:none;
+
+background:#ff4f8b;
+
+color:white;
+
+padding:15px;
+
+border-radius:40px;
+
+font-weight:600;
+
+margin-top:25px;
+
+}
+
+.bottomNav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+background:white;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:12px;
+
+box-shadow:0 -5px 15px rgba(0,0,0,.08);
+
+}
+
+.bottomNav a{
+
+text-decoration:none;
+
+color:#555;
+
+font-size:13px;
+
+text-align:center;
+
+}
+
+.bottomNav span{
+
+display:block;
+
+font-size:22px;
+
+margin-bottom:4px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>❤️ Favorite Meals</h1>
+
+<p>Save Your Most Loved Recipes</p>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Welcome ❤️</h2>
+
+<p>
+
+Save your favorite healthy meals here so you and Amma can quickly find them anytime without searching through the weekly plans.
+
+Simply tap the <b>Save to Favorites</b> button.
+
+</p>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍕 Healthy Tawa Paneer Pizza</h3>
+
+<p>Whole wheat chapati, homemade pizza sauce, vegetables, paneer and cheese.</p>
+
+<button onclick="saveFavorite('Healthy Tawa Paneer Pizza')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍝 Creamy Mushroom Pasta</h3>
+
+<p>Whole wheat pasta with mushrooms, paneer and creamy homemade sauce.</p>
+
+<button onclick="saveFavorite('Creamy Mushroom Pasta')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🌯 Rainbow Veg Wrap</h3>
+
+<p>Whole wheat wrap filled with paneer, fresh vegetables and garlic yogurt dressing.</p>
+
+<button onclick="saveFavorite('Rainbow Veg Wrap')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍔 Healthy Paneer Burger</h3>
+
+<p>Whole wheat burger with paneer patty and fresh vegetables.</p>
+
+<button onclick="saveFavorite('Healthy Paneer Burger')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍜 Healthy Ramen Bowl</h3>
+
+<p>Vegetable-rich homemade ramen with paneer and mushrooms.</p>
+
+<button onclick="saveFavorite('Healthy Ramen Bowl')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🥗 Healthy Pasta Salad</h3>
+
+<p>Whole wheat pasta with vegetables and garlic yogurt dressing.</p>
+
+<button onclick="saveFavorite('Healthy Pasta Salad')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="saved" id="savedMeals">
+
+No favorite meals saved yet.
+
+</div>
+<div class="favorite">
+
+<h3>🥣 Chocolate Muesli Bowl</h3>
+
+<p>Quick breakfast with chocolate muesli, low-fat milk and fresh fruits.</p>
+
+<button onclick="saveFavorite('Chocolate Muesli Bowl')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍱 Healthy Paneer Wrap</h3>
+
+<p>Whole wheat chapati filled with paneer, vegetables and garlic yogurt dressing.</p>
+
+<button onclick="saveFavorite('Healthy Paneer Wrap')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🥙 Healthy Burrito Wrap</h3>
+
+<p>Protein-rich whole wheat burrito packed with fresh vegetables.</p>
+
+<button onclick="saveFavorite('Healthy Burrito Wrap')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍕 Healthy Homemade Pizza</h3>
+
+<p>Whole wheat base topped with vegetables, paneer and mozzarella cheese.</p>
+
+<button onclick="saveFavorite('Healthy Homemade Pizza')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🥪 Mushroom Sandwich</h3>
+
+<p>Whole wheat bread with sautéed mushrooms, vegetables and herbs.</p>
+
+<button onclick="saveFavorite('Mushroom Sandwich')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="favorite">
+
+<h3>🍲 Veg Soup</h3>
+
+<p>Light vegetable soup loaded with fiber and nutrients.</p>
+
+<button onclick="saveFavorite('Veg Soup')">
+
+❤️ Save to Favorites
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>⭐ My Saved Favorites</h2>
+
+<p>
+
+Your favorite meals are saved automatically in your browser using Local Storage.
+
+You can revisit this page anytime to see your saved meals.
+
+</p>
+
+<div class="saved" id="savedMeals">
+
+No favorite meals saved yet.
+
+</div>
+
+<button onclick="clearFavorites()">
+
+🗑️ Clear All Favorites
+
+</button>
+
+</div>
+
+<a href="index.html" class="homeBtn">
+
+🏠 Back to Home
+
+</a>
+
+</div>
+
+<div class="bottomNav">
+
+<a href="index.html">
+
+<span>🏠</span>
+
+Home
+
+</a>
+
+<a href="shopping.html">
+
+<span>🛒</span>
+
+Shop
+
+</a>
+
+<a href="tracker.html">
+
+<span>⚖️</span>
+
+Tracker
+
+</a>
+
+<a href="favorites.html">
+
+<span>❤️</span>
+
+Favorites
+
+</a>
+
+</div>
+
+<script>
+
+let favorites=JSON.parse(localStorage.getItem("favorites"))||[];
+
+function saveFavorite(meal){
+
+if(!favorites.includes(meal)){
+
+favorites.push(meal);
+
+localStorage.setItem("favorites",JSON.stringify(favorites));
+
+displayFavorites();
+
+alert(meal+" added to Favorites ❤️");
+
+}else{
+
+alert("Already added to Favorites ❤️");
+
+}
+
+}
+
+function displayFavorites(){
+
+const list=document.getElementById("savedMeals");
+
+if(favorites.length===0){
+
+list.innerHTML="No favorite meals saved yet.";
+
+return;
+
+}
+
+list.innerHTML=favorites.map(item=>"❤️ "+item).join("<br><br>");
+
+}
+
+function clearFavorites(){
+
+favorites=[];
+
+localStorage.removeItem("favorites");
+
+displayFavorites();
+
+}
+
+window.onload=displayFavorites;
+
+</script>
+
+</body>
+
+</html>
